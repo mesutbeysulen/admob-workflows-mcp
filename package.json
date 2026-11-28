@@ -1,0 +1,59 @@
+{
+  "name": "admob-workflows-mcp",
+  "version": "0.1.0",
+  "description": "AdMob MCP server and agent skill: create apps and ad units, read earnings, and integrate ads into iOS and Android apps",
+  "mcpName": "io.github.mesutbeysulen/admob-workflows-mcp",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mesut Beysülen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mesutbeysulen/admob-workflows-mcp.git"
+  },
+  "homepage": "https://github.com/mesutbeysulen/admob-workflows-mcp#readme",
+  "bugs": "https://github.com/mesutbeysulen/admob-workflows-mcp/issues",
+  "keywords": [
+    "admob",
+    "mcp",
+    "model-context-protocol",
+    "google-mobile-ads",
+    "ios",
+    "android",
+    "claude",
+    "codex",
+    "skill"
+  ],
+  "bin": {
+    "admob-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "docs/*.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "check": "tsc --noEmit",
+    "test": "npm run build && tsx --test test/*.test.ts",
+    "start": "node dist/cli.js serve"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

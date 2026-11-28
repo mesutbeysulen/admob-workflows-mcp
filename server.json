@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mesutbeysulen/admob-workflows-mcp",
+  "description": "AdMob apps, ad units and earnings, plus Google Mobile Ads SDK integration steps for iOS and Android.",
+  "repository": {
+    "url": "https://github.com/mesutbeysulen/admob-workflows-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "admob-workflows-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ADMOB_MCP_CONFIG",
+          "description": "Optional absolute path to the config written by auth-setup. Defaults to ~/.admob-mcp/config.json.",
+          "isRequired": false,
+          "format": "filepath",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
