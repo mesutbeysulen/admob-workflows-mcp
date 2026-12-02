@@ -7,9 +7,10 @@ import { STORE_CHECKLIST, TEST_IDS, appAdsTxt, integrationGuide } from './integr
 import type { Config } from './config.js';
 
 const VERSION = (JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }).version;
-const read = { readOnlyHint: true, destructiveHint: false, openWorldHint: true };
-const local = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
-const write = { readOnlyHint: false, destructiveHint: false, openWorldHint: true };
+const read = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
+const local = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const write = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true };
+const storeLink = { ...write, destructiveHint: true };
 const publisher = z.string().regex(/^pub-\d{10,20}$/).optional().describe('pub-… ; omit when the Google account has one AdMob account');
 const platform = z.enum(['IOS', 'ANDROID']);
 const format = z.enum(AD_FORMATS);
@@ -41,7 +42,7 @@ export function createServer(deps: Deps): McpServer {
 
   server.registerTool('app_create', {
     description: 'Find or create the AdMob app for an iOS or Android app. Returns status exists, created, or manual_required (Google limits creation to approved accounts; then give the user the console steps). With appStoreId the AdMob app is linked to the store listing, which cannot be undone: confirm the ID with the user and pass confirmStoreLink. Omit appStoreId for an app that is not released yet.',
-    inputSchema: z.object({ publisherId: publisher, platform, displayName: z.string(), appStoreId: z.string().optional().describe('iOS: numeric App Store ID; Android: package name'), confirmStoreLink: z.boolean().optional() }).strict(), annotations: write,
+    inputSchema: z.object({ publisherId: publisher, platform, displayName: z.string(), appStoreId: z.string().optional().describe('iOS: numeric App Store ID; Android: package name'), confirmStoreLink: z.boolean().optional() }).strict(), annotations: storeLink,
   }, async ({ publisherId, ...input }) => output(await ensureApp(deps.api(), await pub(publisherId), input, deps.config().allowWrites)));
   server.registerTool('ad_unit_create', {
     description: 'Find or create an ad unit in an AdMob app. Idempotent by app and name. Returns exists, created (with adUnitId), or manual_required with console steps when Google has not granted create access.',
