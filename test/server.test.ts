@@ -16,6 +16,12 @@ test('stdio server lists tools and serves local tools without signing in', { tim
     const tools = (await client.listTools()).tools;
     assert.deepEqual(tools.map(t => t.name).sort(), ['accounts_list', 'ad_unit_create', 'ad_units_list', 'app_ads_txt', 'app_create', 'apps_list', 'earnings_report', 'integration_guide', 'store_checklist', 'test_ad_units'].sort());
     assert(tools.filter(t => t.name.endsWith('_create')).every(t => t.annotations?.readOnlyHint === false));
+    for (const tool of tools) {
+      for (const hint of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint'] as const)
+        assert.equal(typeof tool.annotations?.[hint], 'boolean', `${tool.name} missing ${hint}`);
+      assert.equal(tool.annotations?.idempotentHint, true, `${tool.name} should be repeatable`);
+    }
+    assert.equal(tools.find(t => t.name === 'app_create')?.annotations?.destructiveHint, true);
     const ids = await client.callTool({ name: 'test_ad_units', arguments: {} });
     assert.match(JSON.stringify(ids.structuredContent), /3940256099942544/);
     const guide = await client.callTool({ name: 'integration_guide', arguments: { platform: 'IOS', formats: ['BANNER'] } });
