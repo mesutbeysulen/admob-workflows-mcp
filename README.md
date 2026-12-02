@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/admob-workflows-mcp)](https://www.npmjs.com/package/admob-workflows-mcp)
 [![CI](https://github.com/mesutbeysulen/admob-workflows-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/mesutbeysulen/admob-workflows-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/mesutbeysulen-admob-workflows-mcp-qdt2ap?v=0e7cd51fe10a02a5f3044db560a1d2a6)](https://m8ven.ai/mcp/mesutbeysulen-admob-workflows-mcp-qdt2ap?s=readme)
 
 An MCP server and an agent skill that let Claude, Codex or any MCP client add AdMob ads to an iOS or Android app: find or create the AdMob app and ad units, integrate the Google Mobile Ads SDK with consent and ATT, keep test IDs in debug builds, and read earnings. It runs locally over stdio and is not affiliated with Google.
 
